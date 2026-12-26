@@ -1,0 +1,29 @@
+diff --git a/Sources/rootshellVNC/Views/RemoteDesktopView.swift b/Sources/rootshellVNC/Views/RemoteDesktopView.swift
+index 2b14a0b..c2b94a6 100644
+--- a/Sources/rootshellVNC/Views/RemoteDesktopView.swift
++++ b/Sources/rootshellVNC/Views/RemoteDesktopView.swift
+@@ -71,7 +71,7 @@ public struct RemoteDesktopView: View {
+     @State private var pointerMode: RemotePointerMode
+     @State private var keyboardActive = false
+     #if canImport(UIKit)
+-    @State private var pinchZoomsRemoteApp = false
++    @State private var pinchZoomsRemoteApp = true // MacRemote: pellizco a la app por defecto
+     #endif
+     @State private var confirmPasswordSend = false
+     @State private var curtainPromptPresented = false
+diff --git a/Sources/rootshellVNC/Views/RemoteInteractionView.swift b/Sources/rootshellVNC/Views/RemoteInteractionView.swift
+index 7313df5..3c22c5f 100644
+--- a/Sources/rootshellVNC/Views/RemoteInteractionView.swift
++++ b/Sources/rootshellVNC/Views/RemoteInteractionView.swift
+@@ -4420,6 +4420,11 @@ final class RemoteInputUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate,
+         size: CGSize,
+         at location: CGPoint
+     ) {
++        // MacRemote: en modo directo el dedo es el puntero; sin cursor.
++        if pointerMode == .direct {
++            hideRemoteCursorImage()
++            return
++        }
+         remoteCursorImageView.image = image
+         remoteCursorImageView.frame = CGRect(
+             x: location.x - hotspot.x,
